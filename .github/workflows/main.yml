@@ -1,0 +1,10 @@
+> নোট: README-এর ভিতরে nested code fence থাকায় GitHub Markdown সঠিকভাবে দেখানোর জন্য outer fence ব্যবহার করতে হবে।
+
+5. **Commit করুন**  
+   নিচের দিকে `Commit changes` চাপুন।
+
+6. **Commit message দিন**  
+   যেমন:
+
+```text
+docs: update project README
