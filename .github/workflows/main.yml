@@ -1,10 +1,30 @@
-> নোট: README-এর ভিতরে nested code fence থাকায় GitHub Markdown সঠিকভাবে দেখানোর জন্য outer fence ব্যবহার করতে হবে।
+ **Commgname: Deploy GitHub Pages
 
-5. **Commit করুন**  
-   নিচের দিকে `Commit changes` চাপুন।
+on:
+  push:
+    branches:
+      - main
 
-6. **Commit message দিন**  
-   যেমন:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-```text
-docs: update project README
+concurrency:
+  group: pages
+  deployment
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+            - id: deployment
