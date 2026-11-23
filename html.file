@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h2>User Management</h2>
+
+    <h3>Create Staff / Doctor / Admin</h3>
+
+    <form method="POST" action="{{ url_for('create_user') }}">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Full name</label>
+        <input type="text" name="full_name" required>
+
+        <label>Role</label>
+        <select name="role" required>
+            <option value="doctor">Doctor</option>
+            <option value="staff">Staff</option>
+            <option value="admin">Admin</option>
+        </select>
+
+        <label>Temporary password</label>
+        <input
+            type="password"
+            name="password"
+            minlength="12"
+            required
+        >
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p>
+        A unique authenticator secret is generated for
+        each account. Deliver the provisioning URI securely.
+    </p>
+
+    <h3>Accounts</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Role</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.full_name }}</td>
+                <td>{{ u.role }}</td>
+                <td>
+                    {% if u.is_active %}
+                        Active
+                    {% else %}
+                        Disabled
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No accounts found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
