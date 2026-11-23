@@ -14,6 +14,7 @@ from app.database import Base
 
 class StaffRole(str, Enum):
     ADMIN = "admin"
+    DOCTOR = "doctor"
     STAFF = "staff"
     VIEWER = "viewer"
 
@@ -27,6 +28,7 @@ class Staff(Base):
     password_hash = Column(String(255), nullable=False)
     role = Column(SQLEnum(StaffRole), nullable=False, default=StaffRole.STAFF)
     active = Column(Integer, nullable=False, default=1)
+    must_change_password = Column(Integer, nullable=False, default=1)
     created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
 
 

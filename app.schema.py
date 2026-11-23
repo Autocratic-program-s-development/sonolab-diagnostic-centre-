@@ -13,6 +13,25 @@ class StaffResponse(BaseModel):
     name: str
     username: str
     role: StaffRole
+    active: bool
+    must_change_password: bool
+
+
+class CreateStaffRequest(BaseModel):
+    username: str = Field(min_length=3, max_length=100, pattern=r"^[A-Za-z0-9_.-]+$")
+    name: str = Field(min_length=2, max_length=100)
+    role: StaffRole
+    password: str = Field(min_length=12, max_length=128)
+
+
+class UpdateStaffRequest(BaseModel):
+    name: str | None = Field(default=None, min_length=2, max_length=100)
+    role: StaffRole | None = None
+    active: bool | None = None
+
+
+class StaffListResponse(BaseModel):
+    users: list[StaffResponse]
 
 
 class ReportResponse(BaseModel):
