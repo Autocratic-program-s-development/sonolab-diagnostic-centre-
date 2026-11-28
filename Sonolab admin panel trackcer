@@ -1,0 +1,21 @@
+sonolab/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
+│
+├── templates/
+│   ├── dashboard.html
+│   └── reports.html
+│
+├── models/
+│   └── report.py
+│
+└── routes/
+    └── reports.py
