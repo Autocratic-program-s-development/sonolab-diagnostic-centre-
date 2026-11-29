@@ -1,0 +1,5 @@
+python tools/content_index/content_index.py build
+git diff --exit-code -- .github/content-index.jsonl
+git add .github/content-index.jsonl
+git commit -m "Update generated content index"
+git push
