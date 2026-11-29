@@ -1,0 +1,26 @@
+2026-11-29T00:02:57.1811100Z ##[debug]Evaluating condition for step: 'Configure Pages'
+2026-11-29T00:02:57.1814924Z ##[debug]Evaluating: success()
+2026-11-29T00:02:57.1815276Z ##[debug]Evaluating success:
+2026-11-29T00:02:57.1815740Z ##[debug]=> true
+2026-11-29T00:02:57.1816102Z ##[debug]Result: true
+2026-11-29T00:02:57.1816783Z ##[debug]Starting: Configure Pages
+2026-11-29T00:02:57.1851825Z ##[debug]Loading inputs
+2026-11-29T00:02:57.1854760Z ##[debug]Evaluating: github.token
+2026-11-29T00:02:57.1855061Z ##[debug]Evaluating Index:
+2026-11-29T00:02:57.1855289Z ##[debug]..Evaluating github:
+2026-11-29T00:02:57.1855564Z ##[debug]..=> Object
+2026-11-29T00:02:57.1855788Z ##[debug]..Evaluating String:
+2026-11-29T00:02:57.1856015Z ##[debug]..=> 'token'
+2026-11-29T00:02:57.1858172Z ##[debug]=> '***'
+2026-11-29T00:02:57.1859953Z ##[debug]Result: '***'
+2026-11-29T00:02:57.1864372Z ##[debug]Loading env
+2026-11-29T00:02:57.1868046Z ##[group]Run actions/configure-pages@v5
+2026-11-29T00:02:57.1868207Z with:
+2026-11-29T00:02:57.1869516Z   token: ***
+2026-11-29T00:02:57.1869660Z   enablement: false
+2026-11-29T00:02:57.1869779Z ##[endgroup]
+2026-11-29T00:02:57.2397931Z ##[debug]all variables are set
+2026-11-29T00:02:57.6982352Z ##[error]Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions, or consider exploring the `enablement` parameter for this action. Error: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site
+2026-11-29T00:02:57.6994905Z ##[error]HttpError: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site
+2026-11-29T00:02:57.7023917Z ##[debug]Node Action run completed with exit code 1
+2026-11-29T00:02:57.7028649Z ##[debug]Finishing: Configure Pages
