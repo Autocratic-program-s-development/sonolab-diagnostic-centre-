@@ -1,0 +1,61 @@
+name: Conceptual content index
+
+on:
+  pull_request:
+    paths:
+      - "**/*.md"
+      - ".github/content-index-config.json"
+      - ".github/content-index.jsonl"
+      - ".github/workflows/content-index.yml"
+      - "tools/content_index/**"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.md"
+      - ".github/content-index-config.json"
+      - ".github/content-index.jsonl"
+      - ".github/workflows/content-index.yml"
+      - "tools/content_index/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Run content index tests
+        run: python -m unittest tools.content_index.test_content_index
+      - name: Generate content index
+        run: python tools/content_index/content_index.py build
+      - name: Compare generated index
+        id: generated-index
+        continue-on-error: true
+        run: git diff --exit-code -- .github/content-index.jsonl
+      - name: Copy stale index artifact
+        if: steps.generated-index.outcome == 'failure'
+        run: cp .github/content-index.jsonl "${RUNNER_TEMP}/content-index.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.generated-index.outcome == 'failure'
+        with:
+          name: generated-content-index
+          path: ${{ runner.temp }}/content-index.jsonl
+      - name: Create duplicate candidate report
+        run: |
+          python tools/content_index/content_index.py audit \
+            --threshold 0.72 \
+            --limit 200 > content-duplicate-audit.md
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: content-duplicate-audit
+          path: content-duplicate-audit.md
+      - name: Fail for stale content index
+        if: steps.generated-index.outcome == 'failure'
+        run: |
+          echo "::error::.github/content-index.jsonl is stale. Download the generated-content-index artifact or run the generator locally."
+          exit 1
