@@ -1,0 +1,52 @@
+SONOLAB Diagnostic Centre Admin Panel — v1.0.0
+
+Release Title
+
+SONOLAB Admin Panel v1.0.0 — Initial Release
+
+Release Notes
+
+Overview
+
+The initial release of the SONOLAB Diagnostic Centre Admin Panel introduces the foundation for managing diagnostic centre operations through a responsive web-based interface.
+
+Features
+
+- Admin dashboard
+- Patient management
+- Diagnostic test management
+- Medical report management
+- Admin report approval workflow
+- Doctor and staff management (planned, if not yet implemented)
+- PostgreSQL database integration
+- Responsive HTML, CSS and JavaScript interface
+- Python Flask backend
+- Basic security and audit logging foundation
+
+Technology Stack
+
+- HTML5
+- CSS3
+- JavaScript
+- Python Flask
+- PostgreSQL
+- GitHub Actions
+
+Project Information
+
+- Project: SONOLAB Diagnostic Centre Admin Panel
+- Project ID: SONOLAB-ADM-001
+- Version: v1.0.0
+- Release Type: Initial Release
+
+Important
+
+This is an initial release. Features marked as planned may require further development and testing before production use.
+
+Next Steps
+
+- Complete user and role management
+- Improve authentication and security
+- Add automated database backup
+- Complete report generation and printing
+- Configure Windows online server deployment
