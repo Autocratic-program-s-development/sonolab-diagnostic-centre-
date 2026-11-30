@@ -1,0 +1,4 @@
+git branch -m main main-branch
+git fetch origin
+git branch -u origin/main-branch main-branch
+git remote set-head origin -a
